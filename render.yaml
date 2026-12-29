@@ -1,4 +1,6 @@
-# One-click setup on Render.com (Blueprint): a web service + a free PostgreSQL database
+# One-click setup on Render.com (Blueprint): the web service only.
+# No database is provisioned: with no DATABASE_URL the app uses its built-in
+# in-memory database (see db.js), so it runs free without a paid PostgreSQL.
 services:
   - type: web
     name: talabat
@@ -8,14 +10,9 @@ services:
     startCommand: node server.js
     healthCheckPath: /health
     envVars:
-      - key: DATABASE_URL
-        fromDatabase: { name: talabat-db, property: connectionString }
       - key: SESSION_SECRET
         generateValue: true
       - key: ADMIN_PASSWORD
         sync: false
       - key: DEMO_KEY
         sync: false
-databases:
-  - name: talabat-db
-    plan: free
